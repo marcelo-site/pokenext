@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 
 export const getStaticPaths = async () => {
-  const maxPokemons = 251;
+  const maxPokemons = 51;
   const api = "https://pokeapi.co/api/v2/pokemon";
 
   const res = await fetch(`${api}/?limit=${maxPokemons}`);
