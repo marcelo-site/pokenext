@@ -5,7 +5,7 @@ import Image from "next/image";
 import Card from "../../components/Card";
 
 export async function getStaticProps() {
-  const maxPokemons = 251;
+  const maxPokemons = 51;
   const api = "https://pokeapi.co/api/v2/pokemon";
 
   const res = await fetch(`${api}/?limit=${maxPokemons}`);
@@ -37,7 +37,9 @@ export default function Home({ pokemons }) {
       </div>
       <ul className={styles.pokemon_container}>
         {pokemons.map((pokemon) => (
-          <li key={pokemon.id}><Card pokemon={pokemon} /></li>
+          <li key={pokemon.id}>
+            <Card pokemon={pokemon} />
+          </li>
         ))}
       </ul>
     </>
